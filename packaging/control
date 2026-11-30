@@ -1,5 +1,5 @@
 Package: kimi-code-arm64
-Version: 2.0.14
+Version: 2.0.15
 Section: devel
 Priority: optional
 Architecture: arm64

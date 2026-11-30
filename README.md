@@ -4,7 +4,11 @@
 
 > 本项目不是 Kimi 官方 Desktop，也不修改或替代 Kimi Code 模型服务。核心能力由官方 Kimi Code CLI 提供。
 
-**当前发行版本：2.0.14**（安装包：`dist/kimi-code-arm64_2.0.14_arm64.deb`）
+**当前发行版本：2.0.15**（安装包：`dist/kimi-code-arm64_2.0.15_arm64.deb`）
+
+## 2.0.15 发行说明
+
+- 修复点击左下角用户右侧“设置”按钮无法打开设置窗口的问题：注入的 `kimiDesktop` 桌面桥接补充 `getUpdateStatus` 和 `onUpdateStatus` 方法，避免 Web 界面的更新模块在桌面模式下抛出 TypeError，导致设置对话框挂载失败。
 
 ## 2.0.14 发行说明
 
@@ -33,7 +37,7 @@ GTK 状态/控制窗口（按需显示）
 - 使用本机 Chrome / Chromium 显示 Kimi Web，滚动和渲染行为与直接打开 `kimi web` 一致。
 - 正常运行只显示一个无地址栏、无标签栏的 Chrome 应用窗口，GTK 控制窗口自动隐藏。
 - 重复点击应用图标时，只将现有对话窗口激活并置顶，不重复创建实例或控制窗口。
-- 标题同时显示 CLI 和 Frame 版本，例如 `Kimi Code 2.8.1 · Frame 2.0.14`；未安装 CLI 时只显示 Frame 版本。
+- 标题同时显示 CLI 和 Frame 版本，例如 `Kimi Code 2.8.1 · Frame 2.0.15`；未安装 CLI 时只显示 Frame 版本。
 - 使用与 Kimi Web 官方 favicon 一致的应用图标。
 - 默认关闭 Chrome 翻译功能和翻译弹窗，始终停留在原始页面。
 - 使用独立配置目录 `~/.cache/kimi-code-arm64/chrome-profile`，不影响日常 Chrome 配置。
@@ -86,9 +90,9 @@ cd kimi-code-arm64/dist
 也可以只复制以下文件到目标机器的同一目录：
 
 ```text
-kimi-code-arm64_2.0.14_arm64.deb
-kimi-code-arm64_2.0.14_arm64.deb.sha256
-install-2.0.14.sh
+kimi-code-arm64_2.0.15_arm64.deb
+kimi-code-arm64_2.0.15_arm64.deb.sha256
+install-2.0.15.sh
 install.txt
 ```
 
@@ -96,16 +100,16 @@ install.txt
 
 ```bash
 uname -m
-sha256sum -c kimi-code-arm64_2.0.14_arm64.deb.sha256
+sha256sum -c kimi-code-arm64_2.0.15_arm64.deb.sha256
 ```
 
 架构应为 `aarch64` 或 `arm64`，校验应显示 `OK` 或“确定/成功”。然后执行：
 
 ```bash
 sudo apt update
-install -m 0644 kimi-code-arm64_2.0.14_arm64.deb /tmp/
-sudo apt install /tmp/kimi-code-arm64_2.0.14_arm64.deb
-rm -f /tmp/kimi-code-arm64_2.0.14_arm64.deb
+install -m 0644 kimi-code-arm64_2.0.15_arm64.deb /tmp/
+sudo apt install /tmp/kimi-code-arm64_2.0.15_arm64.deb
+rm -f /tmp/kimi-code-arm64_2.0.15_arm64.deb
 ```
 
 APT 会安装 Python、PyGObject、GTK、GNOME 截图工具和证书等依赖。Chrome / Chromium 需要自行安装（或由控制窗口一键安装），不包含在 DEB 强制依赖中。安装后会自动刷新图标缓存。
@@ -113,8 +117,8 @@ APT 会安装 Python、PyGObject、GTK、GNOME 截图工具和证书等依赖。
 也可以使用一键脚本：
 
 ```bash
-chmod +x install-2.0.14.sh
-./install-2.0.14.sh
+chmod +x install-2.0.15.sh
+./install-2.0.15.sh
 ```
 
 请以普通用户运行，脚本仅在需要时调用 sudo。
@@ -177,7 +181,7 @@ cd kimi-code-arm64
 ./build-deb.sh
 ```
 
-输出为 `dist/kimi-code-arm64_2.0.14_arm64.deb`。DEB 不包含 CLI，首次启动后由应用在线安装官方 CLI。
+输出为 `dist/kimi-code-arm64_2.0.15_arm64.deb`。DEB 不包含 CLI，首次启动后由应用在线安装官方 CLI。
 
 ## 项目结构
 
@@ -193,9 +197,9 @@ kimi-code-arm64/
 │   ├── control                 # DEB 元数据和运行依赖
 │   └── kimi-code-arm64         # 系统启动命令
 └── dist/
-    ├── kimi-code-arm64_2.0.14_arm64.deb
-    ├── kimi-code-arm64_2.0.14_arm64.deb.sha256
-    ├── install-2.0.14.sh        # 一键安装脚本
+    ├── kimi-code-arm64_2.0.15_arm64.deb
+    ├── kimi-code-arm64_2.0.15_arm64.deb.sha256
+    ├── install-2.0.15.sh        # 一键安装脚本
     ├── clear-all.sh             # 备份后清除 CLI、浏览器和 Frame，供洁净安装
     └── install.txt              # 独立安装说明
 ```

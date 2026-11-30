@@ -21,7 +21,7 @@ gi.require_version("Gtk", "3.0")
 from gi.repository import Gio, GLib, Gtk
 
 APP_ID = "com.kimi.CodeARM64"
-APP_VERSION = "2.0.14"
+APP_VERSION = "2.0.15"
 INSTALL_URL = "https://code.kimi.com/kimi-code/install.sh"
 LATEST_URL = "https://code.kimi.com/kimi-code/latest"
 APP_CACHE = Path.home() / ".cache/kimi-code-arm64"

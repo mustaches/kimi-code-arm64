@@ -38,6 +38,8 @@
         .then((result) => result === true);
     desktop.showOpenDialog = (options) => call({action: "showOpenDialog", options})
         .then((result) => result || {canceled: true, filePaths: []});
+    desktop.getUpdateStatus = () => Promise.resolve({state: "idle"});
+    desktop.onUpdateStatus = () => () => {};
     window.kimiDesktop = desktop;
 
     const markNoTranslate = () => {
